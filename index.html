@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Backyard - Roma Norte</title>
+<meta name="description" content="The Backyard · Restaurante americano en un jardín secreto en el corazón de Roma Norte, Ciudad de México."/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23a03f28'/%3E%3C/svg%3E"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#ffb4a3",
+                        "primary-container": "#c0573e",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e6e2dc",
+                        "primary-fixed-dim": "#ffb4a3",
+                        "background": "#fdf9f3",
+                        "surface-container-low": "#f7f3ed",
+                        "on-primary-fixed": "#3d0700",
+                        "on-tertiary-container": "#fffbff",
+                        "secondary-fixed-dim": "#b7ccb9",
+                        "on-tertiary-fixed-variant": "#604100",
+                        "surface-dim": "#dddad4",
+                        "secondary": "#506354",
+                        "on-surface-variant": "#56423d",
+                        "on-tertiary-fixed": "#281900",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#fabc4e",
+                        "tertiary": "#7b5500",
+                        "secondary-fixed": "#d3e8d5",
+                        "inverse-surface": "#31302d",
+                        "on-secondary-fixed-variant": "#394b3d",
+                        "tertiary-container": "#9b6b00",
+                        "on-primary-container": "#120100",
+                        "surface-tint": "#a03f29",
+                        "on-surface": "#1c1c18",
+                        "inverse-on-surface": "#f4f0ea",
+                        "on-primary-fixed-variant": "#812914",
+                        "tertiary-fixed": "#ffdead",
+                        "primary-fixed": "#ffdad2",
+                        "on-secondary-container": "#546758",
+                        "surface": "#fdf9f3",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#d0e5d2",
+                        "outline-variant": "#ddc0ba",
+                        "surface-container-highest": "#e6e2dc",
+                        "primary": "#a03f28",
+                        "outline": "#8a726c",
+                        "surface-bright": "#fdf9f3",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#0e1f13",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#ebe8e2",
+                        "on-background": "#1c1c18",
+                        "surface-container": "#f1ede7",
+                        "on-tertiary": "#ffffff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "base-unit": "8px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "section-gap": "120px"
+                    },
+                    fontFamily: {
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-sm": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        section[id], div[id] {
+            scroll-margin-top: 88px;
+        }
+        .smooth-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #mobile-menu.open {
+            max-height: 400px;
+        }
+    </style>
+</head>
+<body class="antialiased font-body-md text-body-md">
+<!-- TopNavBar -->
+<nav class="bg-surface/70 glass-nav w-full top-0 sticky z-50 border-b border-surface-container-high">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<a href="#hero" class="font-display-lg text-headline-sm font-bold text-primary smooth-transition">
+                The Backyard
+            </a>
+<div class="hidden md:flex space-x-8">
+<a class="text-primary border-b-2 border-primary pb-1 smooth-transition font-body-md text-body-md" href="#menu">Menu</a>
+<a class="text-on-surface-variant hover:text-primary smooth-transition font-body-md text-body-md" href="#about">About</a>
+<a class="text-on-surface-variant hover:text-primary smooth-transition font-body-md text-body-md" href="#gallery">Gallery</a>
+<a class="text-on-surface-variant hover:text-primary smooth-transition font-body-md text-body-md" href="#reviews">Reviews</a>
+<a class="text-on-surface-variant hover:text-primary smooth-transition font-body-md text-body-md" href="#location">Location</a>
+</div>
+<a href="#location" class="hidden md:block bg-primary text-on-primary px-6 py-2 rounded-full font-body-md text-body-md smooth-transition hover:-translate-y-0.5 hover:shadow-lg shadow-primary/20 active:scale-95">
+                Book a Table
+            </a>
+<button id="menu-toggle" class="md:hidden text-primary" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+<div id="mobile-menu" class="md:hidden px-margin-mobile bg-surface border-t border-surface-container-high">
+<div class="flex flex-col gap-4 py-6">
+<a class="text-primary font-body-md text-body-md" href="#menu">Menu</a>
+<a class="text-on-surface-variant font-body-md text-body-md" href="#about">About</a>
+<a class="text-on-surface-variant font-body-md text-body-md" href="#gallery">Gallery</a>
+<a class="text-on-surface-variant font-body-md text-body-md" href="#reviews">Reviews</a>
+<a class="text-on-surface-variant font-body-md text-body-md" href="#location">Location</a>
+<a href="#location" class="bg-primary text-on-primary text-center px-6 py-2 rounded-full font-body-md text-body-md smooth-transition active:scale-95">Book a Table</a>
+</div>
+</div>
+</nav>
+<!-- HERO -->
+<section class="relative w-full h-[80vh] flex items-center justify-center overflow-hidden" id="hero">
+<div class="absolute inset-0 z-0">
+<img alt="Jardín interior de The Backyard con mesas de madera y vegetación" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC428BVJDdBvf_6pnk8UEW9BBiPfWsowxXZ0mMerxEBBLrFsXcV-qD-90iLzbnCcXuc32mVyT6gxryBYST-03fW8PJLEIi6OSp5L9zccrZPlL0iEmjfZ0bz5bnOQD9dPEmS1ojtx5EYBswHQ_hCDJSKGUlUDqvq5SP3Tp2uKBpC5QC1EQbDbOvzp97nX7e8N3D2Nu78uL6aQTvJ8ujlQrhDv2gvYNCvqmjC0QSAS4LgyvzLyOh0XBx1Bg"/>
+<div class="absolute inset-0 bg-surface/30"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-3xl">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6 drop-shadow-sm">The Backyard</h1>
+<p class="font-body-lg text-body-lg text-on-surface mb-8 font-medium">Restaurante americano · Jardín secreto en el corazón de Roma Norte</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
+<a href="#menu" class="bg-primary text-on-primary px-8 py-3 rounded-full font-body-md text-body-md smooth-transition hover:-translate-y-0.5 hover:shadow-lg shadow-primary/20 w-full sm:w-auto text-center">
+                    Ver menú
+                </a>
+<a href="#location" class="border-2 border-secondary text-secondary px-8 py-3 rounded-full font-body-md text-body-md smooth-transition hover:-translate-y-0.5 hover:bg-secondary/5 w-full sm:w-auto text-center">
+                    Cómo llegar
+                </a>
+</div>
+<div class="flex items-center justify-center gap-2 text-on-surface bg-surface-container/80 px-4 py-2 rounded-full inline-flex glass-nav">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-body-md text-body-md font-semibold">4.6</span>
+<span class="font-body-md text-body-md text-on-surface-variant">(1,617 opiniones)</span>
+</div>
+</div>
+</section>
+<!-- ABOUT -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter" id="about">
+<div class="md:col-span-8 md:col-start-3 text-center">
+<h2 class="font-headline-md text-headline-md text-primary mb-6">Un Oasis en la Ciudad</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                Descubre nuestro jardín interior y exterior, un espacio diseñado para ofrecer paz y tranquilidad en medio del bullicio de Roma Norte. Somos un espacio orgullosamente LGBTQ+ friendly, perfecto para disfrutar de un desayuno relajado con vibes limpios y serenos.
+            </p>
+<div class="inline-block bg-surface-container px-6 py-3 rounded-full">
+<span class="font-label-caps text-label-caps text-tertiary tracking-widest uppercase">Rango de precio: $200 - $300 MXN</span>
+</div>
+</div>
+</section>
+<!-- FEATURED MENU -->
+<section class="py-section-gap bg-surface-container-low px-margin-mobile md:px-margin-desktop" id="menu">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-12">
+<h2 class="font-headline-md text-headline-md text-primary">Menú Destacado</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface rounded-xl overflow-hidden shadow-sm hover:shadow-md smooth-transition group cursor-pointer">
+<div class="relative h-64 overflow-hidden">
+<img alt="Chilaquiles con Brisket" class="w-full h-full object-cover group-hover:scale-105 smooth-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHczJHk_FDkt5384c86jnySFX4SH2qtgkrfrlnrYrE-C8eRgU5Oyk35SURUvy1belaorQ203gW69o7XILfvYIPBYt8NTuE9G4ZH9em3ffLIY9YOpq9ymuSpjN5sSau--dvpIj3S_A0Hahix6x3EeR_I4zBPs7OdA8aqZMUQcm2_60MZoAARPxC9xLsfe0w37uNRXY2nkL5Cv7xg-iFVO91Js7VG3_XO9X9HVZEQSsXxVpvVEssPtQr9g"/>
+<div class="absolute top-4 left-4 bg-secondary/90 text-on-secondary px-3 py-1 rounded-full text-sm font-semibold backdrop-blur-sm">
+                            Popular
+                        </div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Chilaquiles con Brisket</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">$220 MXN</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface rounded-xl overflow-hidden shadow-sm hover:shadow-md smooth-transition group cursor-pointer">
+<div class="relative h-64 overflow-hidden">
+<img alt="French Toast" class="w-full h-full object-cover group-hover:scale-105 smooth-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnWVvHwJ9Y6aqCvi5hala42p3_qesUFWBDXTnt4e8Se7Yakf2Rno1dmfifnih1SwBQ0GrBD4vKP10Ct8Kthz0wpIcbbg1KF6LnIOuS7vN4O2nRnv6IvYZY_QZDNtmahxtgjab54IKOluRprRtQ9yWMRYdMd4ykCcwYpxixlV3GJWm3K_GVrtTVCSrAgEJU3uxP8I0AdsX-eHG2TL-dS8zLEvBjYdPfLqYlYrgVjWDyCvQEl9bEUgUOOA"/>
+<div class="absolute top-4 left-4 bg-tertiary/90 text-on-tertiary px-3 py-1 rounded-full text-sm font-semibold backdrop-blur-sm">
+                            Popular
+                        </div>
+</div>
+<div class="p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">French Toast</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">$180 MXN</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface rounded-xl overflow-hidden shadow-sm hover:shadow-md smooth-transition group cursor-pointer">
+<div class="relative h-64 overflow-hidden">
+<img alt="Flat White / Matcha Latte" class="w-full h-full object-cover group-hover:scale-105 smooth-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeOgrC9e6M70x-7heVUKYqFZFmm4-clopKcXDXpV9WB41Br4Ltc5TRqN71xzztGf49hdYAB2PEVsVMQhdIQ1mxJiSP3F207-XhyQneyHAxwUGpIjrDCu-YxI4UHVfg6V25s2anPv5PzNUuOmEFE686jT0E_leKc80JeSyiY3jpsPFIBb3EzyrXiXcXzHfqg1M50vcYXvI1Cdh3FDcBqWIJJObccncw1G_2LscOZP95RGjb8JZSCBnYuA"/>
+</div>
+<div class="p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Flat White / Matcha</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">$85 MXN</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface rounded-xl overflow-hidden shadow-sm hover:shadow-md smooth-transition group cursor-pointer flex flex-col justify-between">
+<div class="h-64 bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-outline-variant">ramen_dining</span>
+</div>
+<div class="p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Ramen de Temporada</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">$250 MXN</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- GALLERY -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="gallery">
+<h2 class="font-headline-md text-headline-md text-primary mb-12 text-center">Nuestros Espacios y Sabores</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="col-span-2 md:col-span-2 row-span-2 rounded-xl overflow-hidden group">
+<img alt="Jardín y patio interior de The Backyard" class="w-full h-full object-cover group-hover:scale-105 smooth-transition min-h-[400px]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC428BVJDdBvf_6pnk8UEW9BBiPfWsowxXZ0mMerxEBBLrFsXcV-qD-90iLzbnCcXuc32mVyT6gxryBYST-03fW8PJLEIi6OSp5L9zccrZPlL0iEmjfZ0bz5bnOQD9dPEmS1ojtx5EYBswHQ_hCDJSKGUlUDqvq5SP3Tp2uKBpC5QC1EQbDbOvzp97nX7e8N3D2Nu78uL6aQTvJ8ujlQrhDv2gvYNCvqmjC0QSAS4LgyvzLyOh0XBx1Bg"/>
+</div>
+<div class="rounded-xl overflow-hidden group h-48 md:h-auto">
+<img alt="Chilaquiles con brisket servidos en mesa" class="w-full h-full object-cover group-hover:scale-105 smooth-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHczJHk_FDkt5384c86jnySFX4SH2qtgkrfrlnrYrE-C8eRgU5Oyk35SURUvy1belaorQ203gW69o7XILfvYIPBYt8NTuE9G4ZH9em3ffLIY9YOpq9ymuSpjN5sSau--dvpIj3S_A0Hahix6x3EeR_I4zBPs7OdA8aqZMUQcm2_60MZoAARPxC9xLsfe0w37uNRXY2nkL5Cv7xg-iFVO91Js7VG3_XO9X9HVZEQSsXxVpvVEssPtQr9g"/>
+</div>
+<div class="rounded-xl overflow-hidden group h-48 md:h-auto">
+<img alt="French toast recién preparado" class="w-full h-full object-cover group-hover:scale-105 smooth-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnWVvHwJ9Y6aqCvi5hala42p3_qesUFWBDXTnt4e8Se7Yakf2Rno1dmfifnih1SwBQ0GrBD4vKP10Ct8Kthz0wpIcbbg1KF6LnIOuS7vN4O2nRnv6IvYZY_QZDNtmahxtgjab54IKOluRprRtQ9yWMRYdMd4ykCcwYpxixlV3GJWm3K_GVrtTVCSrAgEJU3uxP8I0AdsX-eHG2TL-dS8zLEvBjYdPfLqYlYrgVjWDyCvQEl9bEUgUOOA"/>
+</div>
+<div class="col-span-2 rounded-xl overflow-hidden group h-48 md:h-auto">
+<img alt="Café flat white y matcha latte" class="w-full h-full object-cover group-hover:scale-105 smooth-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeOgrC9e6M70x-7heVUKYqFZFmm4-clopKcXDXpV9WB41Br4Ltc5TRqN71xzztGf49hdYAB2PEVsVMQhdIQ1mxJiSP3F207-XhyQneyHAxwUGpIjrDCu-YxI4UHVfg6V25s2anPv5PzNUuOmEFE686jT0E_leKc80JeSyiY3jpsPFIBb3EzyrXiXcXzHfqg1M50vcYXvI1Cdh3FDcBqWIJJObccncw1G_2LscOZP95RGjb8JZSCBnYuA"/>
+</div>
+</div>
+</section>
+<!-- REVIEWS -->
+<section class="py-section-gap bg-surface-container-low px-margin-mobile md:px-margin-desktop" id="reviews">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-4">Lo que dicen de nosotros</h2>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">4.6</span>
+<div class="flex text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined">star_half</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant ml-2">1,617 opiniones en Google</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface p-6 rounded-xl shadow-sm">
+<div class="flex text-tertiary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-4">"Excelente servicio, las pizzas increíbles y mejores los cócteles. Un ambiente único."</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Hace 2 semanas</p>
+</div>
+<div class="bg-surface p-6 rounded-xl shadow-sm">
+<div class="flex text-tertiary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-4">"Muy buena atención, sabor muy rico. El lugar es precioso con todas las plantas."</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Hace 1 mes</p>
+</div>
+<div class="bg-surface p-6 rounded-xl shadow-sm">
+<div class="flex text-tertiary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-4">"Lugar tranquilo para desayunar. El café es excelente y el pan francés es imperdible."</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Hace 2 meses</p>
+</div>
+</div>
+</div>
+</section>
+<!-- LOCATION & SERVICES -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center" id="location">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-8">Encuéntranos</h2>
+<div class="space-y-6 mb-8">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary mt-1">location_on</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Dirección</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Acapulco 51, Roma Nte.,<br/>Cuauhtémoc, 06700 Ciudad de México, CDMX</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary mt-1">schedule</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Horario</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Abierto hoy hasta las 10:00 PM</p>
+<div class="mt-2 inline-flex items-center gap-2 bg-error-container/30 text-on-surface px-3 py-1 rounded-full text-sm">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+                            Concurrido (Viernes)
+                        </div>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary mt-1">call</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Teléfono</h4>
+<a href="tel:+525575890560" class="font-body-md text-body-md text-on-surface-variant hover:text-primary smooth-transition">55 7589 0560</a>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-6 pt-6 border-t border-surface-variant">
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Consumo en lugar</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">takeout_dining</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Para llevar</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">delivery_dining</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">A domicilio</span>
+</div>
+</div>
+</div>
+<a href="https://www.google.com/maps/search/?api=1&query=Acapulco+51+Roma+Norte+Cuauhtemoc+CDMX" target="_blank" rel="noopener" class="block h-[500px] bg-surface-container rounded-xl overflow-hidden shadow-sm relative group">
+<img class="w-full h-full object-cover grayscale opacity-80 mix-blend-multiply group-hover:opacity-90 smooth-transition" alt="Mapa de Roma Norte, CDMX señalando la ubicación de The Backyard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiOsKXfT5_Iw18KKQIffI6EfQ3VrzJLYip163o_W0_rjhjiHcQvaoDWRJZ57-aOrWbfzIdO8yqyzT1sxzE94Q-cAwZjbVE0CchQh4j6kcLzRwfq7VSvXZ3oiHJsBDjCCGneHDeQZeVU5eWye5Xuz5llASWyWfXhdp2Cf8ZnaZasigj2pGIzmUM6y7vOvjPpoKBpHe2c3E7A4wxqGyufuS5e9831b0naolyRXzMccnYNE3ePqui_zCqLQ"/>
+<div class="absolute inset-0 bg-secondary/5 mix-blend-overlay"></div>
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<div class="bg-surface px-4 py-2 rounded-lg shadow-lg mt-2 font-headline-sm text-headline-sm text-primary">
+                    The Backyard
+                </div>
+</div>
+</a>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-low w-full">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-display-lg text-headline-sm text-primary mb-4">
+                The Backyard
+            </div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                © 2026 The Backyard. Roma Norte, CDMX.
+            </p>
+</div>
+<div class="col-span-1 md:col-span-2 flex flex-col md:flex-row gap-6 md:justify-end items-start md:items-center">
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 font-body-md text-body-md" href="#" target="_blank" rel="noopener">Instagram</a>
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 font-body-md text-body-md" href="#" target="_blank" rel="noopener">Facebook</a>
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 font-body-md text-body-md" href="#">Aviso de Privacidad</a>
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 font-body-md text-body-md" href="#location">Contacto</a>
+</div>
+</div>
+</footer>
+<script>
+    (function () {
+        var toggle = document.getElementById('menu-toggle');
+        var menu = document.getElementById('mobile-menu');
+        if (!toggle || !menu) return;
+
+        function closeMenu() {
+            menu.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+
+        toggle.addEventListener('click', function () {
+            var isOpen = menu.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        menu.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', closeMenu);
+        });
+    })();
+</script>
+</body>
+</html>
